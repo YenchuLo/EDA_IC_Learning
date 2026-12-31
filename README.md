@@ -37,4 +37,4 @@ Results such as layout screenshots, timing numbers, and test results will be add
 
 ## Development workflow
 
-Work on a branch with a `feat/`, `fix/`, `docs/`, or `chore/` prefix. Use Conventional Commits. Open a pull request for every change; do not push directly to `main`.
+Work on a branch with a `feat/`, `fix/`, `docs/`, or `chore/` prefix. Use Conventional Commits. Open a pull request for every change; do not push directly to `main`. PRs are squash-merged, so the PR title must follow Conventional Commits (`type(scope): summary`) because it becomes the commit on `main`. Delete the branch after merge.

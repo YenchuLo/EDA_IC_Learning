@@ -73,6 +73,7 @@ methodology, EDA R&D, design verification).
 - Never push directly to main.
 - Use branch prefixes `feat/`, `fix/`, `docs/`, or `chore/`.
 - Every change goes through a PR using the PR template (Summary / Changes / Verification).
+- PRs are merged with squash merge. The PR title must follow Conventional Commits (`type(scope): summary`) because it becomes the commit on main.
 - Delete the branch after merge.
 - AI agents never merge on their own; merge only when Yen-Chu explicitly says to merge.
 

@@ -66,6 +66,10 @@ compile_commands.json
 .env*.local
 !.env.example
 
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+
 # vcpkg
 vcpkg_installed/
 

@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "CHIPSAlliance.verible",
+    "llvm-vs-code-extensions.vscode-clangd",
+    "ms-python.python"
+  ]
+}
