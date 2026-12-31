@@ -75,7 +75,7 @@ methodology, EDA R&D, design verification).
 - Every change goes through a PR using the PR template (Summary / Changes / Verification).
 - PRs are merged with squash merge. The PR title must be in English and follow Conventional Commits (`type(scope): summary`) because it becomes the commit on main.
 - Delete the branch after merge.
-- AI agents never merge on their own; merge only when Yen-Chu explicitly says to merge.
+- Yen-Chu's assistants may squash-merge a PR on their own once CI passes. Large changes (new top-level folders, build system changes, deleting files, or anything outside what was asked) still need Yen-Chu's approval before merging.
 
 ## Do not
 - Do not commit any confidential or unpublished data (internship,
