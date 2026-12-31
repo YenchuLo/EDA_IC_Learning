@@ -66,3 +66,34 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# GDS / OASIS
+*.gds
+*.gds.gz
+*.gdsii
+*.oas
+*.oasis
+
+# OpenLane generated runs
+runs/
+**/runs/
+
+# Waveform dumps
+*.vcd
+*.fst
+*.fsdb
+*.vpd
+
+# Python caches and virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+
