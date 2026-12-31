@@ -23,6 +23,10 @@ methodology, EDA R&D, design verification).
 - `notes/`: short write-ups of what I learned in each project.
 
 ## Setup and build
+- Install: TBD.
+- Build: TBD.
+- Test: TBD.
+- Run: TBD.
 - Use the top-level `Makefile` to build and run tests (targets TBD).
 - `eda-algorithms/`: TBD (planned: CMake, C++17).
 - `openlane/`: TBD (OpenLane 2 install method to be decided).
@@ -47,6 +51,7 @@ methodology, EDA R&D, design verification).
   synchronizer.
 - Clear names over short names; comment the "why", not the "what".
 - Code comments and commit messages in English.
+- Commit messages: Conventional Commits, "type(scope): summary" (scope optional), English imperative mood, one change per commit (e.g. "feat(sta): add topological sort with cycle detection").
 
 ## Rules for AI agents
 - Explain things to me in Traditional Chinese (Taiwan); keep code,
@@ -64,9 +69,20 @@ methodology, EDA R&D, design verification).
 - Keep changes small and focused on what I asked; explain each change.
 - If something is unclear, ask me before making large changes.
 
+## Branches and pull requests
+- Never push directly to main.
+- Use branch prefixes `feat/`, `fix/`, `docs/`, or `chore/`.
+- Every change goes through a PR using the PR template (Summary / Changes / Verification).
+- PRs are merged with squash merge. The PR title must be in English and follow Conventional Commits (`type(scope): summary`) because it becomes the commit on main.
+- Delete the branch after merge.
+- AI agents never merge on their own; merge only when Yen-Chu explicitly says to merge.
+
 ## Do not
 - Do not commit any confidential or unpublished data (internship,
   company or lab research), such as specs, netlists, internal results
   or documents.
 - Do not modify raw data or benchmark files once added.
 - Do not add large generated files (GDS, logs, build outputs) to git.
+- Never commit secrets (.env files, tokens, keys).
+- No single file over 100 MB; any intentional large file must be documented in AGENTS.md first.
+- Only .vscode/extensions.json is committed; do not commit other .vscode files (settings.json, launch.json) or any machine-specific paths.

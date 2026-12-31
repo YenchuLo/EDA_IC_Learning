@@ -47,7 +47,6 @@ cmake-build-*/
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
-Makefile
 install_manifest.txt
 compile_commands.json
 
@@ -56,6 +55,19 @@ compile_commands.json
 *.log
 *.bak
 *.swp
+*~
+
+# OS files
+.DS_Store
+
+# Environment files
+.env*
+.env*.local
+!.env.example
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
 
 # vcpkg
 vcpkg_installed/
