@@ -1,0 +1,72 @@
+# AGENTS.md
+
+## Project overview
+This repo collects my hands-on learning projects in EDA, digital IC design
+and 3D IC, built as a portfolio for industry roles (physical design
+methodology, EDA R&D, design verification).
+
+## Repository structure
+- `openlane/`: RTL-to-GDS flow experiments with OpenLane 2 on Sky130
+  (P&R, CTS, STA, IR drop, DRC/LVS).
+- `scripts/`: Tcl and Python scripts for running flows and parsing
+  reports (timing, IR drop, coverage).
+- `digital-design/`: small RTL designs for classic digital design problems
+  (synchronizers, async FIFO, Gray code, clock divider, FSM), each with
+  a testbench.
+- `eda-algorithms/`: C++ implementations of classic EDA algorithms and
+  data structures, one subfolder per area:
+  `synthesis/`, `placement/`, `routing/`, `sta/`, `verification/`,
+  `power-grid/` (optional).
+- `sv-verification/`: SystemVerilog verification projects
+  (SVA, coverage, cocotb, UVM), e.g. an APB or AXI-lite slave and
+  CDC cases.
+- `notes/`: short write-ups of what I learned in each project.
+
+## Setup and build
+- Use the top-level `Makefile` to build and run tests (targets TBD).
+- `eda-algorithms/`: TBD (planned: CMake, C++17).
+- `openlane/`: TBD (OpenLane 2 install method to be decided).
+- `digital-design/`, `sv-verification/`: TBD (planned: Verilator + cocotb).
+- `scripts/`: Python 3; Tcl for EDA tool scripts.
+
+## Testing
+- `eda-algorithms/`: every algorithm needs unit tests, including small
+  hand-checked cases and edge cases; all tests must pass before a change
+  is considered done. Command: TBD.
+- `digital-design/`, `sv-verification/`: a design change is done only when
+  its testbench passes with no assertion failures.
+- `scripts/`: test each script on a sample report before using it.
+- Run the relevant tests before saying a change is done, and show the
+  command you ran.
+- Never delete or weaken a test just to make it pass.
+
+## Coding conventions
+- C++17, standard library first; avoid external dependencies unless I approve.
+- RTL in SystemVerilog; one module per file; synchronous reset unless
+  noted; every clock domain crossing must go through a documented
+  synchronizer.
+- Clear names over short names; comment the "why", not the "what".
+- Code comments and commit messages in English.
+
+## Rules for AI agents
+- Explain things to me in Traditional Chinese (Taiwan); keep code,
+  comments and commit messages in English.
+- This is a learning repo. Default to giving hints, explaining concepts and
+  reviewing my code. Do not write complete solutions unless I explicitly ask.
+- If I'm stuck, escalate step by step: hint, then key idea, then
+  pseudocode, then full code. Only move to the next level when I ask.
+- When I say "mock interview", ask me questions about the topic and
+  evaluate my answers instead of explaining.
+- When reviewing, point out bugs, edge cases, timing or CDC issues and
+  performance problems, and explain why.
+- When explaining an algorithm, include its time and space complexity and
+  the trade-offs, as I would need to explain them in an interview.
+- Keep changes small and focused on what I asked; explain each change.
+- If something is unclear, ask me before making large changes.
+
+## Do not
+- Do not commit any confidential or unpublished data (internship,
+  company or lab research), such as specs, netlists, internal results
+  or documents.
+- Do not modify raw data or benchmark files once added.
+- Do not add large generated files (GDS, logs, build outputs) to git.
