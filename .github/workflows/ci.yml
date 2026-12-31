@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check C++ formatting
+        run: |
+          mapfile -t files < <(git ls-files -- '*.c' '*.cc' '*.cpp' '*.cxx' '*.h' '*.hh' '*.hpp' '*.hxx')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No C++ files found; skipping clang-format."
+            exit 0
+          fi
+          sudo apt-get update
+          sudo apt-get install -y clang-format
+          clang-format --dry-run --Werror "${files[@]}"
+
+      - name: Lint SystemVerilog
+        run: |
+          mapfile -t files < <(git ls-files -- '*.v' '*.vh' '*.sv' '*.svh')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No Verilog/SystemVerilog files found; skipping Verible lint."
+            exit 0
+          fi
+          verible_version="v0.0-4318-g18044dc8"
+          archive="verible-${verible_version}-linux-static-x86_64.tar.gz"
+          curl -fsSL -o "/tmp/${archive}" \
+            "https://github.com/chipsalliance/verible/releases/download/${verible_version}/${archive}"
+          tar -xzf "/tmp/${archive}" -C /tmp
+          "/tmp/verible-${verible_version}/bin/verible-verilog-lint" \
+            --rules_config .rules.verible_lint \
+            "${files[@]}"
+
+      - name: Configure, build, and test eda-algorithms
+        if: ${{ hashFiles('eda-algorithms/CMakeLists.txt') != '' }}
+        run: |
+          cmake -S eda-algorithms -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure

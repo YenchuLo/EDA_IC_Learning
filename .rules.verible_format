@@ -1,0 +1,6 @@
+# Verible formatter flags. Use with:
+#   verible-verilog-format --flagfile=.rules.verible_format --inplace <files>
+--indentation_spaces=4
+--column_limit=100
+--wrap_spaces=4
+--line_terminator=LF

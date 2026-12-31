@@ -47,6 +47,7 @@ methodology, EDA R&D, design verification).
   synchronizer.
 - Clear names over short names; comment the "why", not the "what".
 - Code comments and commit messages in English.
+- Commit messages: one change per commit, format "<area>: <summary>" (e.g. "sta: add topological sort with cycle detection").
 
 ## Rules for AI agents
 - Explain things to me in Traditional Chinese (Taiwan); keep code,
