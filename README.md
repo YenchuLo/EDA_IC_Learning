@@ -37,4 +37,4 @@ Results such as layout screenshots, timing numbers, and test results will be add
 
 ## Development workflow
 
-Work on a branch with a `feat/`, `fix/`, `docs/`, or `chore/` prefix. Use Conventional Commits. Open a pull request for every change; do not push directly to `main`. PRs are squash-merged, so the PR title must be in English and follow Conventional Commits (`type(scope): summary`) because it becomes the commit on `main`. Delete the branch after merge.
+Work on a branch with a `feat/`, `fix/`, `docs/`, or `chore/` prefix. Use Conventional Commits. AI agents never push directly to `main`; every agent change goes through a pull request. Yen-Chu may commit docs-only changes (`notes/`, README, typo fixes) directly to `main`. For his own practice code (algorithms, RTL, testbenches), a PR is encouraged so CI and an agent review can check it, but not required. PRs are squash-merged, so the PR title must be in English and follow Conventional Commits (`type(scope): summary`) because it becomes the commit on `main`. Delete the branch after merge.
