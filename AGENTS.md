@@ -70,7 +70,8 @@ methodology, EDA R&D, design verification).
 - If something is unclear, ask me before making large changes.
 
 ## Branches and pull requests
-- Never push directly to main.
+- AI agents never push directly to main; every agent change goes through a PR.
+- Yen-Chu may commit docs-only changes (notes/, README, typo fixes) directly to main. For his own practice code (algorithms, RTL, testbenches), a PR is encouraged so CI and an agent review can check it, but not required.
 - Use branch prefixes `feat/`, `fix/`, `docs/`, or `chore/`.
 - Every change goes through a PR using the PR template (Summary / Changes / Verification).
 - PRs are merged with squash merge. The PR title must be in English and follow Conventional Commits (`type(scope): summary`) because it becomes the commit on main.
